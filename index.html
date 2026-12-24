@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f4ef" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>ATFC Atelier — Luxury Multi-Branch Fitness OS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+    :root {
+      --bg-page: #f5f4ef;
+      --bg-card: #ffffff;
+      --bg-subtle: #efede6;
+      --border-soft: #e6e3da;
+      --text-primary: #141413;
+      --text-secondary: #6b6a64;
+      --text-muted: #9a9890;
+      --accent-gold: #c6923a;
+      --accent-dark: #141413;
+      --shadow-card: 0 2px 12px -4px rgba(20, 20, 19, 0.05), 0 1px 2px rgba(20, 20, 19, 0.03);
+      --shadow-hover: 0 14px 32px -12px rgba(20, 20, 19, 0.11);
+    }
+
+    body.theme-onyx {
+      --bg-page: #0a0a09;
+      --bg-card: #131311;
+      --bg-subtle: #1b1a17;
+      --border-soft: rgba(232, 198, 120, 0.14);
+      --text-primary: #f6f3ec;
+      --text-secondary: #a8a296;
+      --text-muted: #706b61;
+      --accent-gold: #dfb86b;
+      --accent-dark: #dfb86b;
+      --shadow-card: 0 10px 30px -14px rgba(0, 0, 0, 0.8);
+      --shadow-hover: 0 18px 40px -14px rgba(223, 184, 107, 0.12);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif-ed { font-family: 'Instrument Serif', Georgia, serif; }
+    .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    .bento-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bento-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(198, 146, 58, 0.45);
+    }
+
+    .hero-obsidian {
+      background:
+        radial-gradient(ellipse 75% 80% at 95% 5%, rgba(212, 168, 83, 0.22), transparent 55%),
+        radial-gradient(ellipse 60% 70% at 5% 100%, rgba(16, 185, 129, 0.12), transparent 55%),
+        linear-gradient(145deg, #161615 0%, #0e0e0d 100%);
+      border: 1px solid rgba(212, 168, 83, 0.28);
+      color: #f9f7f2;
+      box-shadow: 0 24px 48px -18px rgba(15, 14, 12, 0.45);
+    }
+
+    .sub-surface {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+    }
+
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+
+    .wa-paper {
+      background-color: #efeae2;
+      background-image: radial-gradient(rgba(17, 27, 33, 0.055) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    body.theme-onyx .wa-paper {
+      background-color: #0b141a;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    .wa-msg-bubble {
+      background-color: #d9fdd3;
+      color: #111b21;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    body.theme-onyx .wa-msg-bubble {
+      background-color: #005c4b;
+      color: #e9edef;
+    }
+
+    .club-metal-card {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(223, 184, 107, 0.32), transparent 46%),
+        radial-gradient(circle at 12% 90%, rgba(223, 184, 107, 0.14), transparent 52%),
+        linear-gradient(135deg, #181715 0%, #0c0c0b 60%, #151310 100%);
+      border: 1px solid rgba(223, 184, 107, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.22), 0 28px 54px -16px rgba(0, 0, 0, 0.7);
+    }
+
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .animate-dot { animation: softPulse 2s infinite ease-in-out; }
+  </style>
+</head>
+<body class="min-h-screen pb-32 md:pb-12 antialiased">
+
+  <!-- ==================== TOP ARCHITECTURAL HEADER ==================== -->
+  <header class="sticky top-0 z-30 border-b backdrop-blur-xl transition-colors" style="background-color: color-mix(in srgb, var(--bg-page) 86%, transparent); border-color: var(--border-soft);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2.5">
+
+      <!-- Editorial Brand Monogram -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-[#141413] text-[#e8c678] border border-[#e8c678]/35 flex items-center justify-center font-serif-ed italic text-base sm:text-lg font-bold shadow-sm shrink-0">
+          A
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-sm sm:text-[15px] tracking-tight truncate">ATFC Atelier</span>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-[0.16em] px-2 py-0.5 rounded-full border" style="color: var(--accent-gold); border-color: color-mix(in srgb, var(--accent-gold) 35%, transparent); background-color: color-mix(in srgb, var(--accent-gold) 10%, transparent);">
+              Club OS
+            </span>
+          </div>
+          <p class="text-[10px] sm:text-[11px] text-sec truncate">Garoth &amp; Shamgarh</p>
+        </div>
+      </div>
+
+      <!-- Desktop Floating Pill Navigation -->
+      <nav class="hidden lg:flex items-center p-1 rounded-full sub-surface gap-0.5" id="desktopNav">
+        <button data-tab="overview" class="nav-tab px-4 py-1.5 rounded-full text-xs font-semibold transition-all">Overview</button>
+        <button data-tab="members" class="nav-tab px-4 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5">
+          Members <span id="badgeMembersCount" class="font-mono-num text-[10px] opacity-75">0</span>
+        </button>
+        <button data-tab="whatsapp" class="nav-tab px-4 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5">
+          WhatsApp <span id="badgeWaCount" class="font-mono-num px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/20 text-amber-600 dark:text-amber-300">0</span>
+        </button>
+        <button data-tab="qr" class="nav-tab px-4 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5">
+          QR Join <span id="badgePendingQr" class="font-mono-num px-1.5 rounded-full text-[10px] bg-sky-500/20 text-sky-600 hidden">0</span>
+        </button>
+        <button data-tab="automation" class="nav-tab px-4 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5">
+          Auto-Heal <span id="badgeFailedJobs" class="font-mono-num px-1.5 rounded-full text-[10px] bg-rose-500/20 text-rose-500 hidden">0</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btnThemeToggle" class="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-3 sm:py-2 rounded-full sub-surface text-xs font-semibold hover:opacity-85 transition" title="Switch Theme">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color: var(--accent-gold);"></i>
+          <span id="themeToggleLabel" class="hidden sm:inline">Onyx Gold</span>
+        </button>
+        <button id="btnExportCsv" class="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-3 sm:py-2 rounded-full sub-surface text-xs font-semibold hover:opacity-85 transition" title="Export CSV">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-sec"></i>
+          <span class="hidden sm:inline">CSV</span>
+        </button>
+        <button id="btnOpenAddMember" class="inline-flex items-center gap-1 px-3.5 sm:px-4 py-2 rounded-full bg-[#141413] text-[#f9f7f2] hover:bg-[#272623] text-xs font-bold shadow-sm transition" style="border: 1px solid rgba(223,184,107,0.35);">
+          <i data-lucide="plus" class="w-3.5 h-3.5 text-[#e8c678]"></i>
+          <span class="hidden sm:inline">New Member</span>
+          <span class="sm:hidden">Add</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tablet Secondary Nav (md only) -->
+    <div class="hidden md:flex lg:hidden max-w-7xl mx-auto px-6 pb-3 gap-1.5" id="tabletNav">
+      <button data-tab="overview" class="tab-md-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">Overview</button>
+      <button data-tab="members" class="tab-md-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">Members</button>
+      <button data-tab="whatsapp" class="tab-md-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">WhatsApp</button>
+      <button data-tab="qr" class="tab-md-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">QR Join</button>
+      <button data-tab="automation" class="tab-md-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">Auto-Heal</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-6">
+
+    <!-- Editorial Greeting + Branch Switcher Bar -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full sub-surface text-[10px] font-semibold uppercase tracking-[0.14em] text-sec mb-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-dot"></span>
+          <span id="healthPillText">Self-Heal Engine: Active</span>
+        </div>
+        <h1 class="font-serif-ed text-[34px] sm:text-4xl tracking-tight leading-[1.08]">
+          Club <span class="italic" style="color: var(--accent-gold);">Overview.</span>
+        </h1>
+      </div>
+
+      <!-- Tactile Branch Switcher -->
+      <div class="inline-flex items-center p-1 rounded-full sub-surface w-full md:w-auto" id="branchSwitcher">
+        <button data-branch="all" class="branch-btn flex-1 md:flex-none px-4 py-2 rounded-full text-xs font-semibold transition-all">All Branches</button>
+        <button data-branch="garoth" class="branch-btn flex-1 md:flex-none px-4 py-2 rounded-full text-xs font-semibold transition-all">Garoth 0.1</button>
+        <button data-branch="shamgarh" class="branch-btn flex-1 md:flex-none px-4 py-2 rounded-full text-xs font-semibold transition-all">Shamgarh 0.2</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: OVERVIEW (LUXURY BENTO) ==================== -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+
+      <!-- Cohesive Light Luxury KPI Bento Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <!-- Collected Revenue -->
+        <div class="bento-card rounded-[24px] p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-semibold text-sec">Collected Fees</span>
+            <span class="w-8 h-8 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+              <i data-lucide="indian-rupee" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div>
+            <div id="heroCollectedAmount" class="font-mono-num text-2xl sm:text-3xl font-bold tracking-tight">₹0</div>
+            <div id="heroCollectionPill" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 mt-1">0% collected</div>
+          </div>
+        </div>
+
+        <!-- Pending Udhaar -->
+        <button id="kpiDueBtn" class="bento-card bento-interactive rounded-[24px] p-4 sm:p-5 text-left flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-semibold text-sec">Pending Udhaar</span>
+            <span class="w-8 h-8 rounded-2xl bg-rose-500/10 text-rose-600 flex items-center justify-center shrink-0">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div>
+            <div id="kpiDueAmount" class="font-mono-num text-2xl sm:text-3xl font-bold tracking-tight text-rose-600">₹0</div>
+            <div id="kpiDueSub" class="text-[11px] text-sec mt-1">0 balances →</div>
+          </div>
+        </button>
+
+        <!-- Active Members -->
+        <div class="bento-card rounded-[24px] p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-semibold text-sec">Active Members</span>
+            <span class="w-8 h-8 rounded-2xl sub-surface flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div>
+            <div id="heroActiveCount" class="font-mono-num text-2xl sm:text-3xl font-bold tracking-tight">0</div>
+            <div id="heroRenewalsCount" class="text-[11px] text-sec mt-1">0 renewals due</div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Queue -->
+        <button id="kpiExpBtn" class="bento-card bento-interactive rounded-[24px] p-4 sm:p-5 text-left flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-semibold text-sec">WhatsApp Queue</span>
+            <span class="w-8 h-8 rounded-2xl bg-amber-500/12 text-amber-600 flex items-center justify-center shrink-0">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div>
+            <div id="kpiWaTotal" class="font-mono-num text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--accent-gold);">0</div>
+            <div class="text-[11px] text-sec mt-1">1-tap reminders →</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Branch Performance Split -->
+      <div class="bento-card rounded-[24px] p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-sm font-display font-bold">Branch Performance Split</h2>
+            <p class="text-[11px] text-sec">Garoth (0.1) &amp; Shamgarh (0.2) live ledger</p>
+          </div>
+          <button id="btnResetDemo" class="text-[11px] font-semibold text-sec hover:underline underline-offset-4">↻ Sync Live DB</button>
+        </div>
+        <div id="branchBreakdownBox" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- Chart + Priority Desk Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="bento-card rounded-[24px] p-5 sm:p-6 lg:col-span-7">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base font-display font-bold">Revenue &amp; Balance Analytics</h2>
+              <p class="text-xs text-sec">Collected fees vs. pending udhaar (₹)</p>
+            </div>
+            <span id="chartBranchBadge" class="px-3 py-1 rounded-full text-[11px] font-semibold sub-surface">All Branches</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="revenueChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-[24px] p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-display font-bold">Priority Desk</h2>
+              <p class="text-xs text-sec">Immediate dues &amp; expiring plans</p>
+            </div>
+            <button id="btnJumpToWa" class="text-xs font-bold hover:underline underline-offset-4" style="color: var(--accent-gold);">View Queue →</button>
+          </div>
+          <div id="urgentActionsList" class="space-y-3 flex-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MEMBERS & UDHAAR ==================== -->
+    <section id="tab-members" class="tab-panel hidden space-y-5">
+      <div class="bento-card rounded-[24px] p-4 flex flex-col lg:flex-row gap-3">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-mut absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input id="memberSearchInput" type="text" placeholder="Search member by name, phone, or ATFC ID..." class="w-full pl-11 pr-4 py-2.5 rounded-full sub-surface text-sm focus:outline-none focus:ring-2 focus:ring-[#c6923a]/40" />
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-none" id="memberStatusFilters">
+          <button data-status="all" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition">All</button>
+          <button data-status="active" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition">Active</button>
+          <button data-status="expiring" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition">Expiring (≤3d)</button>
+          <button data-status="due" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition">Udhaar Due</button>
+          <button data-status="expired" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition">Expired</button>
+          <button data-status="paused" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition">Paused</button>
+        </div>
+      </div>
+
+      <div id="membersListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: WHATSAPP QUEUE ==================== -->
+    <section id="tab-whatsapp" class="tab-panel hidden space-y-5">
+      <div class="bento-card rounded-[24px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-lg font-display font-bold">Today's 1-Tap WhatsApp Queue</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">₹0 Ban-Free</span>
+          </div>
+          <p class="text-xs text-sec mt-1">Auto-generated daily at 9:00 AM. Preview exact WhatsApp bubbles and tap to dispatch.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex p-1 rounded-full sub-surface">
+            <button data-lang="hinglish" class="lang-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition">Hinglish</button>
+            <button data-lang="hindi" class="lang-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition">हिंदी</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-4">
+        <div class="flex-1">
+          <div class="flex justify-between text-xs font-semibold mb-2">
+            <span class="text-sec">Outreach Progress</span>
+            <span id="waProgressText" class="font-mono-num" style="color: var(--accent-gold);">0 / 0 Sent</span>
+          </div>
+          <div class="w-full h-2 rounded-full sub-surface overflow-hidden">
+            <div id="waProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#c6923a] to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <button id="btnResetWaSent" class="px-4 py-2 rounded-full sub-surface text-xs font-semibold hover:opacity-80 transition">Reset Queue</button>
+      </div>
+
+      <div id="whatsappQueueContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: QR SELF-ADMISSION ==================== -->
+    <section id="tab-qr" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="bento-card rounded-[28px] p-6 sm:p-7 lg:col-span-5 flex flex-col items-center justify-between text-center gap-5">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em]" style="color: var(--accent-gold);">Reception Standee</span>
+            <select id="qrBranchSelect" class="sub-surface rounded-full px-3 py-1.5 text-xs font-semibold focus:outline-none">
+              <option value="garoth">ATFC Garoth (0.1)</option>
+              <option value="shamgarh">ATFC Shamgarh (0.2)</option>
+            </select>
+          </div>
+
+          <div class="p-5 rounded-3xl bg-[#faf9f5] shadow-2xl inline-flex flex-col items-center gap-3">
+            <div class="font-serif-ed italic text-sm font-bold text-[#141413]">Any Time Fitness Club</div>
+            <svg width="164" height="164" viewBox="0 0 160 160" class="rounded-xl" aria-label="Reception QR Code">
+              <rect width="160" height="160" fill="#faf9f5"/>
+              <g fill="#141413">
+                <rect x="10" y="10" width="42" height="42" rx="8"/><rect x="16" y="16" width="30" height="30" rx="4" fill="#faf9f5"/><rect x="22" y="22" width="18" height="18" rx="3"/>
+                <rect x="108" y="10" width="42" height="42" rx="8"/><rect x="114" y="16" width="30" height="30" rx="4" fill="#faf9f5"/><rect x="120" y="22" width="18" height="18" rx="3"/>
+                <rect x="10" y="108" width="42" height="42" rx="8"/><rect x="16" y="114" width="30" height="30" rx="4" fill="#faf9f5"/><rect x="22" y="120" width="18" height="18" rx="3"/>
+                <rect x="62" y="12" width="8" height="8" rx="2"/><rect x="78" y="12" width="8" height="8" rx="2"/><rect x="94" y="12" width="8" height="8" rx="2"/>
+                <rect x="62" y="28" width="16" height="8" rx="2"/><rect x="86" y="28" width="14" height="8" rx="2"/>
+                <rect x="62" y="44" width="8" height="16" rx="2"/><rect x="78" y="44" width="22" height="8" rx="2"/>
+                <rect x="12" y="62" width="16" height="8" rx="2"/><rect x="36" y="62" width="16" height="8" rx="2"/>
+                <rect x="74" y="62" width="20" height="20" rx="5" fill="#c6923a"/>
+                <rect x="102" y="62" width="16" height="8" rx="2"/><rect x="126" y="62" width="22" height="8" rx="2"/>
+                <rect x="12" y="78" width="8" height="16" rx="2"/><rect x="28" y="78" width="24" height="8" rx="2"/><rect x="62" y="78" width="8" height="22" rx="2"/>
+                <rect x="102" y="78" width="8" height="16" rx="2"/><rect x="118" y="78" width="16" height="8" rx="2"/><rect x="140" y="78" width="10" height="16" rx="2"/>
+                <rect x="28" y="94" width="16" height="8" rx="2"/><rect x="78" y="88" width="16" height="14" rx="2"/><rect x="118" y="94" width="22" height="8" rx="2"/>
+                <rect x="62" y="108" width="16" height="8" rx="2"/><rect x="86" y="108" width="16" height="16" rx="2"/><rect x="110" y="108" width="16" height="8" rx="2"/><rect x="134" y="108" width="16" height="16" rx="2"/>
+                <rect x="62" y="124" width="8" height="24" rx="2"/><rect x="78" y="132" width="24" height="8" rx="2"/><rect x="110" y="124" width="16" height="24" rx="2"/>
+                <rect x="134" y="132" width="16" height="16" rx="2"/><rect x="78" y="144" width="16" height="6" rx="2"/>
+              </g>
+            </svg>
+            <div id="qrPosterBranchLabel" class="px-3.5 py-1 rounded-full bg-[#141413] text-[#e8c678] font-display font-bold text-[10px] tracking-widest uppercase">ATFC GAROTH — SCAN TO JOIN</div>
+          </div>
+
+          <p class="text-xs text-sec max-w-xs leading-relaxed">
+            Walk-in members scan at reception, complete registration in 30 seconds, and receive a Digital Club Pass on approval.
+          </p>
+        </div>
+
+        <div class="bento-card rounded-[28px] p-6 sm:p-7 lg:col-span-7">
+          <h2 class="text-lg font-display font-bold">Walk-in Self-Admission</h2>
+          <p class="text-xs text-sec mt-0.5 mb-5">Test the paperless onboarding flow and issue a live Digital Club Pass.</p>
+          <form id="qrWalkinForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-semibold text-sec mb-1.5">Full Name</label>
+                <input id="qrName" type="text" required placeholder="e.g. Rohit Patidar" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm focus:outline-none focus:ring-2 focus:ring-[#c6923a]/40" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-sec mb-1.5">WhatsApp Number</label>
+                <input id="qrPhone" type="tel" required placeholder="9826XXXXXX" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm focus:outline-none focus:ring-2 focus:ring-[#c6923a]/40" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-semibold text-sec mb-1.5">Branch</label>
+                <select id="qrFormBranch" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm focus:outline-none">
+                  <option value="garoth">ATFC Garoth (0.1)</option>
+                  <option value="shamgarh">ATFC Shamgarh (0.2)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-sec mb-1.5">Membership Plan</label>
+                <select id="qrPlan" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm focus:outline-none">
+                  <option value="1m">1 Month — ₹800</option>
+                  <option value="3m">3 Months — ₹2,100</option>
+                  <option value="6m">6 Months — ₹3,800</option>
+                  <option value="12m">12 Months — ₹6,900</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-semibold text-sec mb-1.5">Fitness Goal</label>
+                <select id="qrGoal" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm focus:outline-none">
+                  <option value="Fat Loss">Fat Loss</option>
+                  <option value="Muscle Gain">Muscle Gain</option>
+                  <option value="Strength">Strength Training</option>
+                  <option value="General Fitness">General Fitness</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-sec mb-1.5">Paying Now (₹ • Partial OK)</label>
+                <input id="qrPaidNow" type="number" min="0" value="500" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm font-mono-num focus:outline-none" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-full bg-[#141413] text-[#f9f7f2] hover:bg-[#262522] font-display font-bold text-sm shadow-lg transition" style="border: 1px solid rgba(223,184,107,0.35);">
+              Submit Walk-in Admission
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="bento-card rounded-[24px] p-5 sm:p-6">
+        <h3 class="text-sm font-display font-bold mb-3.5">Pending Approvals</h3>
+        <div id="pendingWalkinsList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: N8N SELF-HEAL ==================== -->
+    <section id="tab-automation" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="bento-card rounded-[24px] p-5 sm:p-6 lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-display font-bold">3-Layer Self-Healing n8n Engine</h2>
+              <p class="text-xs text-sec mt-0.5">Auto-retry → Dead-Letter Queue (`failed_jobs`) → 30-min Auto-Healer</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnSimulateFail" class="px-3.5 py-2 rounded-full bg-rose-500/12 hover:bg-rose-500/20 text-rose-600 dark:text-rose-300 border border-rose-500/30 text-xs font-bold transition">
+                Simulate Crash
+              </button>
+              <button id="btnRunHealer" class="px-4 py-2 rounded-full bg-[#141413] text-[#e8c678] hover:bg-[#262522] text-xs font-bold shadow transition">
+                Run Auto-Healer
+              </button>
+            </div>
+          </div>
+
+          <div id="workflowsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-mut mb-2.5">Dead-Letter Queue (`failed_jobs`)</div>
+            <div id="failedJobsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-[28px] p-6 lg:col-span-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-2xl sub-surface flex items-center justify-center" style="color: var(--accent-gold);">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-display font-bold">8:00 AM Telegram Digest</h3>
+                  <p class="text-[11px] text-sec">Live owner morning report</p>
+                </div>
+              </div>
+              <button id="btnCopyTelegram" class="px-3.5 py-1.5 rounded-full sub-surface text-xs font-semibold hover:opacity-80 transition">Copy</button>
+            </div>
+            <pre id="telegramPreviewBox" class="whitespace-pre-wrap text-xs leading-relaxed font-mono-num sub-surface rounded-2xl p-4"></pre>
+          </div>
+          <p class="text-[11px] text-sec">Synced live to every member &amp; payment update.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE FLOATING DOCK ==================== -->
+  <nav class="md:hidden fixed bottom-3 inset-x-3 z-30 rounded-full border shadow-2xl backdrop-blur-xl px-2 py-1.5" style="background-color: color-mix(in srgb, var(--bg-card) 92%, transparent); border-color: var(--border-soft);" id="mobileNav">
+    <div class="grid grid-cols-5 gap-1">
+      <button data-tab="overview" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-full text-[10px] font-semibold">
+        <i data-lucide="layout-grid" class="w-4 h-4 mb-0.5"></i>Home
+      </button>
+      <button data-tab="members" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-full text-[10px] font-semibold">
+        <i data-lucide="users" class="w-4 h-4 mb-0.5"></i>Members
+      </button>
+      <button data-tab="whatsapp" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-full text-[10px] font-semibold">
+        <i data-lucide="message-circle" class="w-4 h-4 mb-0.5"></i>WhatsApp
+      </button>
+      <button data-tab="qr" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-full text-[10px] font-semibold">
+        <i data-lucide="qr-code" class="w-4 h-4 mb-0.5"></i>QR Join
+      </button>
+      <button data-tab="automation" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-full text-[10px] font-semibold">
+        <i data-lucide="shield-check" class="w-4 h-4 mb-0.5"></i>Auto
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL & TOAST ==================== -->
+  <div id="modalBackdrop" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-md hidden items-center justify-center p-4">
+    <div id="modalContent" class="bento-card rounded-[28px] w-full max-w-md p-6 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
+  </div>
+  <div id="toastBox" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    // ==================== STATE ====================
+    const STORAGE_KEY = 'atfc_atelier_v3';
+    const PLANS = {
+      '1m':  { label: '1 Month',  days: 30,  price: 800 },
+      '3m':  { label: '3 Months', days: 90,  price: 2100 },
+      '6m':  { label: '6 Months', days: 180, price: 3800 },
+      '12m': { label: '12 Months',days: 365, price: 6900 }
+    };
+
+    function addDaysFromToday(offsetDays) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().split('T')[0];
+    }
+
+    function getDefaultState() {
+      return {
+        theme: 'daylight',
+        branch: 'all',
+        activeTab: 'overview',
+        search: '',
+        statusFilter: 'all',
+        waLang: 'hinglish',
+        waSentIds: [],
+        members: [
+          { id: 'ATFC-G101', name: 'Aakash Patidar', phone: '9826101101', branch: 'garoth', plan: '3m', totalFee: 2100, paid: 2100, payMode: 'UPI', expiry: addDaysFromToday(2), dueDate: '', goal: 'Muscle Gain', paused: false },
+          { id: 'ATFC-G102', name: 'Neha Sharma', phone: '9826101102', branch: 'garoth', plan: '1m', totalFee: 800, paid: 500, payMode: 'Cash', expiry: addDaysFromToday(14), dueDate: addDaysFromToday(1), goal: 'Fat Loss', paused: false },
+          { id: 'ATFC-G103', name: 'Vikram Singh', phone: '9826101103', branch: 'garoth', plan: '6m', totalFee: 3800, paid: 3800, payMode: 'UPI', expiry: addDaysFromToday(42), dueDate: '', goal: 'Strength', paused: false },
+          { id: 'ATFC-G104', name: 'Deepak Verma', phone: '9826101104', branch: 'garoth', plan: '1m', totalFee: 800, paid: 800, payMode: 'Cash', expiry: addDaysFromToday(0), dueDate: '', goal: 'General Fitness', paused: false },
+          { id: 'ATFC-G105', name: 'Pooja Rathore', phone: '9826101105', branch: 'garoth', plan: '3m', totalFee: 2100, paid: 1500, payMode: 'UPI', expiry: addDaysFromToday(28), dueDate: addDaysFromToday(0), goal: 'Fat Loss', paused: true },
+          { id: 'ATFC-G106', name: 'Manish Dangi', phone: '9826101106', branch: 'garoth', plan: '1m', totalFee: 800, paid: 800, payMode: 'UPI', expiry: addDaysFromToday(-3), dueDate: '', goal: 'Muscle Gain', paused: false },
+          { id: 'ATFC-S201', name: 'Karan Chauhan', phone: '9926202201', branch: 'shamgarh', plan: '3m', totalFee: 2100, paid: 1200, payMode: 'Cash', expiry: addDaysFromToday(19), dueDate: addDaysFromToday(-1), goal: 'Strength', paused: false },
+          { id: 'ATFC-S202', name: 'Ritu Joshi', phone: '9926202202', branch: 'shamgarh', plan: '1m', totalFee: 800, paid: 800, payMode: 'UPI', expiry: addDaysFromToday(1), dueDate: '', goal: 'Fat Loss', paused: false },
+          { id: 'ATFC-S203', name: 'Arjun Meena', phone: '9926202203', branch: 'shamgarh', plan: '12m', totalFee: 6900, paid: 5000, payMode: 'UPI', expiry: addDaysFromToday(185), dueDate: addDaysFromToday(3), goal: 'Muscle Gain', paused: false },
+          { id: 'ATFC-S204', name: 'Sandeep Malviya', phone: '9926202204', branch: 'shamgarh', plan: '1m', totalFee: 800, paid: 800, payMode: 'Cash', expiry: addDaysFromToday(-2), dueDate: '', goal: 'General Fitness', paused: false },
+          { id: 'ATFC-S205', name: 'Priya Tiwari', phone: '9926202205', branch: 'shamgarh', plan: '3m', totalFee: 2100, paid: 2100, payMode: 'UPI', expiry: addDaysFromToday(55), dueDate: '', goal: 'Fat Loss', paused: false }
+        ],
+        pendingWalkins: [
+          { id: 'REQ-01', name: 'Sahil Porwal', phone: '9826998877', branch: 'garoth', plan: '3m', totalFee: 2100, paidNow: 1000, goal: 'Muscle Gain', time: 'Just now' }
+        ],
+        failedJobs: [
+          { id: 'JOB-881', workflow: 'Renewal Reminder (10 AM)', member: 'Ritu Joshi (Shamgarh)', error: 'WhatsApp API 503 Timeout', retries: 1, status: 'healed', time: '10:02 AM' }
+        ]
+      };
+    }
+
+    function loadState() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
+      return getDefaultState();
+    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    const API_URL = 'https://n8n-aios.onrender.com/webhook/atfc-api';
+    let isLiveSynced = false;
+    let state = loadState();
+    let revenueChartInstance = null;
+
+    async function callApi(payload, silent = false) {
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.ok) {
+          isLiveSynced = true;
+          state.members = Array.isArray(data.members) ? data.members : [];
+          state.pendingWalkins = Array.isArray(data.pendingWalkins) ? data.pendingWalkins : [];
+          state.failedJobs = Array.isArray(data.failedJobs) ? data.failedJobs : [];
+          renderAll();
+          if (!silent && payload.action !== 'get_state') showToast('Saved to Neon DB ✓');
+          return true;
+        }
+      } catch (err) {
+        isLiveSynced = false;
+        if (!silent) showToast('Offline / Preview mode — using local cache', 'warn');
+      }
+      return false;
+    }
+
+    // ==================== HELPERS ====================
+    function daysUntil(dateStr) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      return Math.round((new Date(dateStr + 'T00:00:00') - today) / 86400000);
+    }
+    function getMemberStatus(m) {
+      if (m.paused) return 'paused';
+      const d = daysUntil(m.expiry);
+      return d < 0 ? 'expired' : d <= 3 ? 'expiring' : 'active';
+    }
+    function branchLabel(b) { return b === 'garoth' ? 'Garoth 0.1' : 'Shamgarh 0.2'; }
+    function getInitials(name) { return (name || 'M').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join(''); }
+    function formatINR(num) { return '₹' + Number(num || 0).toLocaleString('en-IN'); }
+    function filteredMembersByBranch() { return state.branch === 'all' ? state.members : state.members.filter(m => m.branch === state.branch); }
+
+    function showToast(msg, tone = 'success') {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      const style = tone === 'warn'
+        ? 'bg-[#141413] text-[#e8c678] border-[#e8c678]/40'
+        : 'bg-[#141413] text-[#f9f7f2] border-emerald-400/40';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-full border text-xs font-semibold shadow-2xl transition-all ${style}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) {}
+      ta.remove();
+    }
+
+    function buildWhatsAppMessage(m, type) {
+      const due = m.totalFee - m.paid;
+      const d = daysUntil(m.expiry);
+      const bName = m.branch === 'garoth' ? 'ATFC Garoth' : 'ATFC Shamgarh';
+      if (state.waLang === 'hindi') {
+        if (type === 'due') return `नमस्ते ${m.name} जी 🙏\n${bName} की तरफ से रिमाइंडर: आपकी जिम फीस का ${formatINR(due)} बकाया (Pending) है।\nकृपया आज ही UPI या काउंटर पर जमा करा दें। धन्यवाद! 💪`;
+        const expText = d < 0 ? `${Math.abs(d)} दिन पहले समाप्त हो गया है` : d === 0 ? `आज समाप्त हो रहा है` : `${d} दिन में समाप्त होने वाला है`;
+        return `नमस्ते ${m.name} जी 🙏\nआपका ${bName} का मेंबरशिप प्लान ${expText} (${m.expiry})।\nअपना वर्कआउट लगातार जारी रखने के लिए आज ही रिन्यू कराएं। 💪`;
+      }
+      if (type === 'due') return `Namaste ${m.name} ji 🙏\n${bName} se reminder: aapki gym fees ka ${formatINR(due)} balance pending hai.\nPlease aaj Counter ya UPI par clear kar dein. Thank you! 💪`;
+      const expText = d < 0 ? `${Math.abs(d)} din pehle expire ho gaya hai` : d === 0 ? `AAJ expire ho raha hai` : `${d} din mein expire hone wala hai`;
+      return `Namaste ${m.name} ji 🙏\nAapka ${bName} membership plan ${expText} (${m.expiry}).\nApni fitness streak continue rakhne ke liye aaj hi renew karwa lein! 💪`;
+    }
+
+    function getWaQueueItems() {
+      const items = [];
+      filteredMembersByBranch().forEach(m => {
+        const due = m.totalFee - m.paid;
+        const d = daysUntil(m.expiry);
+        if (due > 0) items.push({ key: m.id + '_due', member: m, type: 'due', badge: `Due ${formatINR(due)}`, tone: 'rose' });
+        if (!m.paused && d <= 3) {
+          const badge = d < 0 ? `Expired ${Math.abs(d)}d ago` : d === 0 ? 'Expires Today' : `Expires in ${d}d`;
+          items.push({ key: m.id + '_exp', member: m, type: 'expiry', badge, tone: 'amber' });
+        }
+      });
+      return items;
+    }
+
+    // ==================== RENDER ====================
+    function renderAll() {
+      saveState();
+      document.body.classList.toggle('theme-onyx', state.theme === 'onyx');
+      document.getElementById('themeToggleLabel').textContent = state.theme === 'onyx' ? 'Daylight' : 'Onyx Gold';
+      renderHeaderAndNav();
+      renderOverview();
+      renderMembersTab();
+      renderWhatsAppTab();
+      renderQrTab();
+      renderAutomationTab();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderHeaderAndNav() {
+      const isOnyx = state.theme === 'onyx';
+      document.querySelectorAll('.branch-btn').forEach(btn => {
+        const active = btn.dataset.branch === state.branch;
+        btn.className = `branch-btn flex-1 md:flex-none px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+          active
+            ? (isOnyx ? 'bg-[#dfb86b] text-[#0a0a09] shadow' : 'bg-[#141413] text-[#f9f7f2] shadow')
+            : 'text-sec hover:opacity-80'
+        }`;
+      });
+
+      document.querySelectorAll('.tab-panel').forEach(sec => sec.classList.toggle('hidden', sec.id !== 'tab-' + state.activeTab));
+
+      document.querySelectorAll('.nav-tab, .tab-md-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        const base = btn.classList.contains('nav-tab') ? 'nav-tab px-4 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5' : 'tab-md-btn px-3.5 py-1.5 rounded-full text-xs font-semibold';
+        btn.className = `${base} ${active ? (isOnyx ? 'bg-[#dfb86b] text-[#0a0a09]' : 'bg-[#141413] text-white shadow-sm') : 'text-sec hover:opacity-80'}`;
+      });
+
+      document.querySelectorAll('.mob-tab').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `mob-tab flex flex-col items-center justify-center py-1.5 rounded-full text-[10px] font-semibold transition ${
+          active ? (isOnyx ? 'bg-[#dfb86b] text-[#0a0a09]' : 'bg-[#141413] text-[#e8c678]') : 'text-sec'
+        }`;
+      });
+
+      document.getElementById('badgeMembersCount').textContent = filteredMembersByBranch().length;
+      document.getElementById('badgeWaCount').textContent = getWaQueueItems().filter(i => !state.waSentIds.includes(i.key)).length;
+
+      const qrBadge = document.getElementById('badgePendingQr');
+      qrBadge.textContent = state.pendingWalkins.length;
+      qrBadge.classList.toggle('hidden', state.pendingWalkins.length === 0);
+
+      const activeFails = state.failedJobs.filter(j => j.status === 'pending').length;
+      const failBadge = document.getElementById('badgeFailedJobs');
+      failBadge.textContent = activeFails;
+      failBadge.classList.toggle('hidden', activeFails === 0);
+      document.getElementById('healthPillText').textContent = activeFails > 0 ? `Self-Heal: ${activeFails} job queued` : (isLiveSynced ? 'Live Sync: Neon DB Connected' : 'Local Cache • Tap ↻ Sync');
+    }
+
+    function renderOverview() {
+      const list = filteredMembersByBranch();
+      const activeCount = list.filter(m => ['active', 'expiring'].includes(getMemberStatus(m))).length;
+      const totalBilled = list.reduce((s, m) => s + m.totalFee, 0);
+      const totalCollected = list.reduce((s, m) => s + m.paid, 0);
+      const totalDue = Math.max(0, totalBilled - totalCollected);
+      const colRate = totalBilled > 0 ? Math.round((totalCollected / totalBilled) * 100) : 100;
+      const dueMembersCount = list.filter(m => m.totalFee > m.paid).length;
+      const renewalsCount = list.filter(m => !m.paused && daysUntil(m.expiry) <= 3).length;
+      const waPendingCount = getWaQueueItems().filter(i => !state.waSentIds.includes(i.key)).length;
+
+      document.getElementById('heroCollectedAmount').textContent = formatINR(totalCollected);
+      document.getElementById('heroCollectionPill').textContent = `${colRate}% collection rate`;
+      document.getElementById('heroActiveCount').textContent = `${activeCount} / ${list.length}`;
+      document.getElementById('heroRenewalsCount').textContent = `${renewalsCount} renewals due (≤3d)`;
+
+      document.getElementById('kpiDueAmount').textContent = formatINR(totalDue);
+      document.getElementById('kpiDueSub').textContent = `${dueMembersCount} members with balance →`;
+      document.getElementById('kpiWaTotal').textContent = waPendingCount;
+
+      const garoth = state.members.filter(m => m.branch === 'garoth');
+      const shamgarh = state.members.filter(m => m.branch === 'shamgarh');
+      const gRev = garoth.reduce((s, m) => s + m.paid, 0);
+      const gTot = garoth.reduce((s, m) => s + m.totalFee, 0);
+      const gDue = Math.max(0, gTot - gRev);
+      const gPct = gTot > 0 ? Math.round((gRev / gTot) * 100) : 100;
+
+      const sRev = shamgarh.reduce((s, m) => s + m.paid, 0);
+      const sTot = shamgarh.reduce((s, m) => s + m.totalFee, 0);
+      const sDue = Math.max(0, sTot - sRev);
+      const sPct = sTot > 0 ? Math.round((sRev / sTot) * 100) : 100;
+
+      document.getElementById('branchBreakdownBox').innerHTML = `
+        <div class="p-4 rounded-2xl sub-surface space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-display font-bold">Garoth (0.1)</span>
+            <span class="font-mono-num text-[11px] text-sec">${garoth.length} members</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+            <div class="h-full rounded-full bg-[#141413] dark:bg-[#dfb86b]" style="width:${gPct}%"></div>
+          </div>
+          <div class="flex justify-between text-[11px]">
+            <span class="text-sec">Paid <strong class="font-mono-num text-emerald-600 dark:text-emerald-400">${formatINR(gRev)}</strong></span>
+            <span class="text-sec">Due <strong class="font-mono-num text-rose-600 dark:text-rose-400">${formatINR(gDue)}</strong></span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl sub-surface space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-display font-bold">Shamgarh (0.2)</span>
+            <span class="font-mono-num text-[11px] text-sec">${shamgarh.length} members</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+            <div class="h-full rounded-full bg-[#c6923a]" style="width:${sPct}%"></div>
+          </div>
+          <div class="flex justify-between text-[11px]">
+            <span class="text-sec">Paid <strong class="font-mono-num text-emerald-600 dark:text-emerald-400">${formatINR(sRev)}</strong></span>
+            <span class="text-sec">Due <strong class="font-mono-num text-rose-600 dark:text-rose-400">${formatINR(sDue)}</strong></span>
+          </div>
+        </div>
+      `;
+
+      const urgent = getWaQueueItems().slice(0, 3);
+      const urgentBox = document.getElementById('urgentActionsList');
+      if (urgent.length === 0) {
+        urgentBox.innerHTML = `<div class="text-xs text-sec py-6 text-center">All caught up — no pending dues or renewals.</div>`;
+      } else {
+        urgentBox.innerHTML = urgent.map(item => `
+          <div class="p-3.5 rounded-2xl sub-surface flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-[#141413] text-[#e8c678] font-display font-bold text-xs flex items-center justify-center shrink-0">
+                ${getInitials(item.member.name)}
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate">${item.member.name}</div>
+                <div class="text-[11px] text-sec truncate">${branchLabel(item.member.branch)} • <span class="${item.tone === 'rose' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'} font-semibold">${item.badge}</span></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button data-wa-id="${item.member.id}" data-wa-type="${item.type}" class="quick-wa-btn px-2.5 py-1.5 rounded-full bg-emerald-600/12 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold hover:opacity-80 transition">WA</button>
+              ${item.type === 'due'
+                ? `<button data-pay-id="${item.member.id}" class="quick-pay-btn px-3 py-1.5 rounded-full bg-[#141413] text-[#f9f7f2] text-[11px] font-bold hover:opacity-85 transition">Collect</button>`
+                : `<button data-renew-id="${item.member.id}" class="quick-renew-btn px-3 py-1.5 rounded-full bg-[#141413] text-[#f9f7f2] text-[11px] font-bold hover:opacity-85 transition">Renew</button>`
+              }
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderRevenueChart(gRev, gDue, sRev, sDue);
+    }
+
+    function renderRevenueChart(gRev, gDue, sRev, sDue) {
+      const ctx = document.getElementById('revenueChart');
+      if (!ctx || !window.Chart) return;
+      const isOnyx = state.theme === 'onyx';
+      document.getElementById('chartBranchBadge').textContent = state.branch === 'all' ? 'All Branches' : branchLabel(state.branch);
+      const isAll = state.branch === 'all';
+      const labels = isAll ? ['Garoth (0.1)', 'Shamgarh (0.2)'] : [branchLabel(state.branch)];
+      const collectedData = isAll ? [gRev, sRev] : [state.branch === 'garoth' ? gRev : sRev];
+      const dueData = isAll ? [gDue, sDue] : [state.branch === 'garoth' ? gDue : sDue];
+
+      if (revenueChartInstance) revenueChartInstance.destroy();
+      revenueChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Collected (₹)', data: collectedData, backgroundColor: isOnyx ? '#dfb86b' : '#141413', borderRadius: 12, maxBarThickness: 56 },
+            { label: 'Pending Udhaar (₹)', data: dueData, backgroundColor: '#d97757', borderRadius: 12, maxBarThickness: 56 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { color: isOnyx ? '#a8a296' : '#6b6a64', usePointStyle: true, pointStyle: 'circle', boxWidth: 8, font: { size: 11, family: 'Inter' } } }
+          },
+          scales: {
+            x: { ticks: { color: isOnyx ? '#a8a296' : '#6b6a64', font: { size: 12, weight: '600' } }, grid: { display: false }, border: { display: false } },
+            y: { ticks: { color: isOnyx ? '#706b61' : '#9a9890', font: { family: 'JetBrains Mono', size: 11 }, callback: v => '₹' + v.toLocaleString('en-IN') }, grid: { color: isOnyx ? 'rgba(255,255,255,0.06)' : 'rgba(20,20,19,0.06)' }, border: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderMembersTab() {
+      const isOnyx = state.theme === 'onyx';
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.dataset.status === state.statusFilter;
+        btn.className = `filter-pill px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+          active ? (isOnyx ? 'bg-[#dfb86b] text-[#0a0a09]' : 'bg-[#141413] text-white') : 'sub-surface text-sec hover:opacity-80'
+        }`;
+      });
+
+      const q = state.search.trim().toLowerCase();
+      const list = filteredMembersByBranch().filter(m => {
+        if (q && !m.name.toLowerCase().includes(q) && !m.phone.includes(q) && !m.id.toLowerCase().includes(q)) return false;
+        const st = getMemberStatus(m);
+        if (state.statusFilter === 'due') return m.totalFee > m.paid;
+        if (state.statusFilter !== 'all' && st !== state.statusFilter) return false;
+        return true;
+      });
+
+      const container = document.getElementById('membersListContainer');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="col-span-full bento-card rounded-[24px] p-10 text-center text-sm text-sec">No members match this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(m => {
+        const st = getMemberStatus(m);
+        const due = Math.max(0, m.totalFee - m.paid);
+        const pct = Math.min(100, Math.round((m.paid / Math.max(1, m.totalFee)) * 100));
+        const d = daysUntil(m.expiry);
+        const statusBadge = st === 'active'
+          ? `<span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">Active • ${d}d</span>`
+          : st === 'expiring'
+          ? `<span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">Expiring • ${d === 0 ? 'Today' : d + 'd'}</span>`
+          : st === 'paused'
+          ? `<span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300">Paused</span>`
+          : `<span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">Expired ${Math.abs(d)}d</span>`;
+
+        return `
+          <div class="bento-card bento-interactive rounded-[24px] p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-[#141413] text-[#e8c678] font-display font-bold text-xs flex items-center justify-center shrink-0">
+                  ${getInitials(m.name)}
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-display font-bold truncate">${m.name}</div>
+                  <div class="flex items-center gap-1.5 text-[11px] text-sec mt-0.5 flex-wrap">
+                    <span class="font-mono-num">${m.id}</span>
+                    <span>•</span>
+                    <span>${branchLabel(m.branch)}</span>
+                  </div>
+                </div>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] text-sec px-0.5">
+              <span class="font-mono-num">+91 ${m.phone}</span>
+              <span class="font-semibold">${PLANS[m.plan]?.label || m.plan} • Exp ${m.expiry}</span>
+            </div>
+
+            <div class="p-3 rounded-2xl sub-surface">
+              <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+                <span class="text-sec whitespace-nowrap">Paid <strong class="font-mono-num">${formatINR(m.paid)}</strong> <span class="text-mut">/ ${formatINR(m.totalFee)}</span></span>
+                ${due > 0
+                  ? `<span class="font-mono-num font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap">Due ${formatINR(due)}</span>`
+                  : `<span class="font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">Settled ✓</span>`
+                }
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full ${due > 0 ? 'bg-[#d97757]' : 'bg-emerald-600'}" style="width:${pct}%"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              ${due > 0
+                ? `<button data-pay-id="${m.id}" class="quick-pay-btn flex-1 py-2 px-4 rounded-full bg-[#141413] text-[#f9f7f2] text-xs font-bold hover:opacity-90 transition">Collect ${formatINR(due)}</button>`
+                : `<button data-card-id="${m.id}" class="quick-card-btn flex-1 py-2 px-4 rounded-full sub-surface text-xs font-semibold hover:opacity-80 transition">View Club Pass</button>`
+              }
+              <button data-manage-id="${m.id}" class="quick-manage-btn px-4 py-2 rounded-full sub-surface text-xs font-bold hover:opacity-80 transition">Manage •••</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWhatsAppTab() {
+      const isOnyx = state.theme === 'onyx';
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === state.waLang;
+        btn.className = `lang-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+          active ? (isOnyx ? 'bg-[#dfb86b] text-[#0a0a09]' : 'bg-[#141413] text-white') : 'text-sec'
+        }`;
+      });
+
+      const items = getWaQueueItems();
+      const sentCount = items.filter(i => state.waSentIds.includes(i.key)).length;
+      const pct = items.length ? Math.round((sentCount / items.length) * 100) : 100;
+      document.getElementById('waProgressText').textContent = `${sentCount} / ${items.length} Sent`;
+      document.getElementById('waProgressBar').style.width = pct + '%';
+
+      const container = document.getElementById('whatsappQueueContainer');
+      if (items.length === 0) {
+        container.innerHTML = `<div class="col-span-full bento-card rounded-[24px] p-10 text-center text-sm text-sec">Zero pending reminders for this branch today.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const isSent = state.waSentIds.includes(item.key);
+        const msg = buildWhatsAppMessage(item.member, item.type);
+        const waUrl = `https://wa.me/91${item.member.phone}?text=${encodeURIComponent(msg)}`;
+        return `
+          <div class="bento-card rounded-[24px] p-5 space-y-3.5 ${isSent ? 'opacity-55' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-2xl bg-[#141413] text-[#e8c678] font-display font-bold text-xs flex items-center justify-center shrink-0">${getInitials(item.member.name)}</div>
+                <div>
+                  <div class="text-sm font-display font-bold flex items-center gap-2">
+                    ${item.member.name}
+                    ${isSent ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Sent ✓</span>' : ''}
+                  </div>
+                  <div class="text-[11px] text-sec">${branchLabel(item.member.branch)} • +91 ${item.member.phone}</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${item.tone === 'rose' ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}">${item.badge}</span>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] text-sec px-0.5">
+              <span>${item.type === 'due' ? 'Udhaar Reminder' : 'Renewal Reminder'} • ${state.waLang === 'hindi' ? 'हिंदी' : 'Hinglish'}</span>
+              <span class="font-mono-num">Exp ${item.member.expiry}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="${waUrl}" target="_blank" rel="noopener" data-mark-sent="${item.key}" class="wa-send-link flex-1 py-2.5 rounded-full bg-[#141413] text-[#e8c678] hover:bg-[#262522] font-bold text-xs text-center transition">
+                Send WhatsApp
+              </a>
+              <button data-wa-id="${item.member.id}" data-wa-type="${item.type}" class="quick-wa-btn px-4 py-2.5 rounded-full sub-surface text-xs font-semibold hover:opacity-80 transition">Preview</button>
+              <button data-toggle-sent="${item.key}" class="wa-toggle-btn px-4 py-2.5 rounded-full sub-surface text-xs font-semibold hover:opacity-80 transition">${isSent ? 'Undo' : 'Done'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderQrTab() {
+      const sel = document.getElementById('qrBranchSelect');
+      if (state.branch !== 'all') sel.value = state.branch;
+      document.getElementById('qrPosterBranchLabel').textContent = sel.value === 'garoth'
+        ? 'ATFC GAROTH (0.1) — SCAN TO JOIN'
+        : 'ATFC SHAMGARH (0.2) — SCAN TO JOIN';
+
+      const box = document.getElementById('pendingWalkinsList');
+      if (state.pendingWalkins.length === 0) {
+        box.innerHTML = `<div class="text-xs text-sec py-3">No pending QR admissions. Submit the form above to test!</div>`;
+        return;
+      }
+
+      box.innerHTML = state.pendingWalkins.map(req => {
+        const due = Math.max(0, req.totalFee - req.paidNow);
+        return `
+          <div class="p-4 rounded-2xl sub-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-display font-bold">${req.name} <span class="text-xs font-mono-num font-normal text-sec">(${req.phone})</span></div>
+              <div class="text-xs text-sec mt-0.5">${branchLabel(req.branch)} • ${PLANS[req.plan].label} (${formatINR(req.totalFee)}) • Paid: <strong class="font-mono-num text-emerald-600 dark:text-emerald-400">${formatINR(req.paidNow)}</strong> ${due > 0 ? `• Due: <strong class="font-mono-num text-rose-600 dark:text-rose-400">${formatINR(due)}</strong>` : ''}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button data-approve-req="${req.id}" class="approve-walkin-btn px-4 py-2 rounded-full bg-[#141413] text-[#e8c678] font-bold text-xs hover:opacity-90 transition">Approve &amp; Issue Pass</button>
+              <button data-reject-req="${req.id}" class="reject-walkin-btn px-3.5 py-2 rounded-full border text-xs font-semibold text-sec hover:text-rose-600 transition" style="border-color: var(--border-soft);">Dismiss</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAutomationTab() {
+      const workflows = [
+        { name: '1. QR Admission + Pass', trigger: 'Webhook • Instant' },
+        { name: '2. Midnight Status Sync', trigger: 'Cron • 12:00 AM IST' },
+        { name: '3. WhatsApp Queue Builder', trigger: 'Cron • 9:00 AM IST' },
+        { name: '4. Udhaar Due Follow-up', trigger: 'Every 3rd Day • 10 AM' },
+        { name: '5. Owner Morning Digest', trigger: 'Telegram • 8:00 AM IST' },
+        { name: '6. Auto-Healer Watchdog', trigger: 'Every 30 min (DLQ)' }
+      ];
+
+      document.getElementById('workflowsGrid').innerHTML = workflows.map(w => `
+        <div class="p-3.5 rounded-2xl sub-surface flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold">${w.name}</div>
+            <div class="text-[11px] text-sec mt-0.5">${w.trigger}</div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Live
+          </span>
+        </div>
+      `).join('');
+
+      const jobsBox = document.getElementById('failedJobsList');
+      jobsBox.innerHTML = state.failedJobs.map(j => `
+        <div class="p-3.5 rounded-2xl sub-surface flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold font-mono-num">${j.id} <span class="font-sans">• ${j.workflow}</span></div>
+            <div class="text-[11px] text-sec mt-0.5">${j.member} — <span class="${j.status === 'pending' ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'} font-medium">${j.error}</span></div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${j.status === 'pending' ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300' : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'}">
+            ${j.status === 'pending' ? `Queued (${j.retries}/3)` : `Auto-Healed ✓`}
+          </span>
+        </div>
+      `).join('');
+
+      const garoth = state.members.filter(m => m.branch === 'garoth');
+      const shamgarh = state.members.filter(m => m.branch === 'shamgarh');
+      const gRev = garoth.reduce((s, m) => s + m.paid, 0);
+      const sRev = shamgarh.reduce((s, m) => s + m.paid, 0);
+      const totalDue = state.members.reduce((s, m) => s + Math.max(0, m.totalFee - m.paid), 0);
+      const expTotal = state.members.filter(m => !m.paused && daysUntil(m.expiry) <= 3).length;
+      const pendingFails = state.failedJobs.filter(j => j.status === 'pending').length;
+
+      document.getElementById('telegramPreviewBox').textContent =
+`🏋️ ATFC MORNING DIGEST (8:00 AM)
+━━━━━━━━━━━━━━━━━━━━━━━━
+📍 Garoth (0.1): ${garoth.length} Members | ${formatINR(gRev)}
+📍 Shamgarh (0.2): ${shamgarh.length} Members | ${formatINR(sRev)}
+
+💰 Total Collected: ${formatINR(gRev + sRev)}
+🔴 Pending Udhaar: ${formatINR(totalDue)}
+⏰ Renewals Due (≤3d): ${expTotal} members
+
+🤖 n8n Engine: ${pendingFails === 0 ? 'All 6 Workflows OK ✅' : pendingFails + ' job auto-healing 🔄'}
+👉 Open ATFC Atelier to send today's 1-tap WhatsApp reminders.`;
+    }
+
+    // ==================== MODALS ====================
+    function openModal(html) {
+      document.getElementById('modalContent').innerHTML = html;
+      const bg = document.getElementById('modalBackdrop');
+      bg.classList.remove('hidden'); bg.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeModal() {
+      const bg = document.getElementById('modalBackdrop');
+      bg.classList.add('hidden'); bg.classList.remove('flex');
+    }
+
+    function openAddMemberModal() {
+      const defBranch = state.branch === 'all' ? 'garoth' : state.branch;
+      openModal(`
+        <div class="flex items-center justify-between mb-5">
+          <h3 class="font-serif-ed text-2xl">Add New Member</h3>
+          <button id="closeModalBtn" class="text-sec hover:opacity-70"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form id="addMemberForm" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-sec mb-1">Member Name</label>
+            <input id="mName" type="text" required placeholder="e.g. Rahul Rathore" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-sec mb-1">WhatsApp No.</label>
+              <input id="mPhone" type="tel" required placeholder="9826XXXXXX" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-sec mb-1">Branch</label>
+              <select id="mBranch" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm">
+                <option value="garoth" ${defBranch === 'garoth' ? 'selected' : ''}>Garoth 0.1</option>
+                <option value="shamgarh" ${defBranch === 'shamgarh' ? 'selected' : ''}>Shamgarh 0.2</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-sec mb-1">Plan</label>
+              <select id="mPlan" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm">
+                <option value="1m">1 Month (₹800)</option>
+                <option value="3m">3 Months (₹2,100)</option>
+                <option value="6m">6 Months (₹3,800)</option>
+                <option value="12m">12 Months (₹6,900)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-sec mb-1">Paid Now (₹)</label>
+              <input id="mPaid" type="number" min="0" value="800" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm font-mono-num" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-[#141413] text-[#e8c678] font-display font-bold text-sm mt-2 transition">Save Member</button>
+        </form>
+      `);
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('mPlan').addEventListener('change', e => { document.getElementById('mPaid').value = PLANS[e.target.value].price; });
+      document.getElementById('addMemberForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const b = document.getElementById('mBranch').value;
+        const pk = document.getElementById('mPlan').value;
+        const total = PLANS[pk].price;
+        const paid = Math.min(total, Math.max(0, Number(document.getElementById('mPaid').value) || 0));
+        const newM = {
+          id: (b === 'garoth' ? 'ATFC-G' : 'ATFC-S') + Math.floor(300 + Math.random() * 699),
+          name: document.getElementById('mName').value.trim(),
+          phone: document.getElementById('mPhone').value.replace(/\D/g, '').slice(-10),
+          branch: b, plan: pk, totalFee: total, paid, payMode: 'UPI',
+          expiry: addDaysFromToday(PLANS[pk].days), dueDate: paid < total ? addDaysFromToday(5) : '', goal: 'General Fitness', paused: false
+        };
+        state.members.unshift(newM); closeModal(); renderAll(); callApi({ action: 'add_member', member: newM });
+      });
+    }
+
+    function openCollectDueModal(memberId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      const due = Math.max(0, m.totalFee - m.paid);
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serif-ed text-2xl">Collect Balance</h3>
+          <button id="closeModalBtn" class="text-sec"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <p class="text-xs text-sec mb-4">${m.name} (${branchLabel(m.branch)}) • Pending: <strong class="font-mono-num text-rose-600">${formatINR(due)}</strong></p>
+        <form id="collectDueForm" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-sec mb-1">Amount Received (₹)</label>
+            <input id="dueAmountInput" type="number" min="1" max="${due}" value="${due}" required class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm font-mono-num" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-sec mb-1">Mode</label>
+            <select id="dueModeInput" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm">
+              <option value="UPI">UPI (PhonePe / GPay)</option>
+              <option value="Cash">Cash at Counter</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-[#141413] text-[#e8c678] font-display font-bold text-sm">Record &amp; Generate Receipt</button>
+        </form>
+      `);
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('collectDueForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const amt = Number(document.getElementById('dueAmountInput').value) || 0;
+        const mode = document.getElementById('dueModeInput').value;
+        m.paid = Math.min(m.totalFee, m.paid + amt); m.payMode = mode;
+        const rem = Math.max(0, m.totalFee - m.paid);
+        renderAll();
+        callApi({ action: 'collect_due', memberId: m.id, amount: amt, payMode: mode });
+        const receiptMsg = `✅ *ATFC Fee Receipt*\nName: ${m.name}\nBranch: ${branchLabel(m.branch)}\nReceived: ${formatINR(amt)} (${mode})\nBalance Due: ${formatINR(rem)}\nValid Till: ${m.expiry}\nThank you! 💪`;
+        openModal(`
+          <div class="text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center mx-auto"><i data-lucide="check" class="w-6 h-6"></i></div>
+            <h3 class="font-serif-ed text-2xl">Payment Recorded</h3>
+            <pre class="text-left text-xs font-mono-num whitespace-pre-wrap sub-surface rounded-2xl p-4">${receiptMsg}</pre>
+            <div class="flex gap-2">
+              <a href="https://wa.me/91${m.phone}?text=${encodeURIComponent(receiptMsg)}" target="_blank" rel="noopener" class="flex-1 py-2.5 rounded-full bg-[#141413] text-[#e8c678] font-bold text-xs">Send WhatsApp Receipt</a>
+              <button id="closeReceiptBtn" class="px-5 py-2.5 rounded-full sub-surface text-xs font-semibold">Done</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('closeReceiptBtn').addEventListener('click', closeModal);
+      });
+    }
+
+    function openPauseExtendModal(memberId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      if (m.paused) { m.paused = false; renderAll(); callApi({ action: 'pause_extend', memberId: m.id, paused: false }); return; }
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serif-ed text-2xl">Pause or Extend</h3>
+          <button id="closeModalBtn" class="text-sec"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <p class="text-xs text-sec mb-4">${m.name} • Current Expiry: <strong class="font-mono-num">${m.expiry}</strong></p>
+        <div class="grid grid-cols-3 gap-2.5 mb-4">
+          <button data-ext="7" class="ext-btn py-2.5 rounded-full sub-surface hover:bg-[#141413] hover:text-[#e8c678] text-xs font-bold transition">+7 Days</button>
+          <button data-ext="10" class="ext-btn py-2.5 rounded-full sub-surface hover:bg-[#141413] hover:text-[#e8c678] text-xs font-bold transition">+10 Days</button>
+          <button data-ext="15" class="ext-btn py-2.5 rounded-full sub-surface hover:bg-[#141413] hover:text-[#e8c678] text-xs font-bold transition">+15 Days</button>
+        </div>
+        <button id="btnMarkPaused" class="w-full py-2.5 rounded-full bg-[#141413] text-[#e8c678] text-xs font-bold transition">Freeze / Mark as Paused</button>
+      `);
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.querySelectorAll('.ext-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const add = Number(btn.dataset.ext);
+          const cur = new Date(m.expiry + 'T00:00:00'); cur.setDate(cur.getDate() + add);
+          m.expiry = cur.toISOString().split('T')[0]; closeModal(); renderAll(); callApi({ action: 'pause_extend', memberId: m.id, expiry: m.expiry });
+        });
+      });
+      document.getElementById('btnMarkPaused').addEventListener('click', () => { m.paused = true; closeModal(); renderAll(); callApi({ action: 'pause_extend', memberId: m.id, paused: true }); });
+    }
+
+    function openRenewModal(memberId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serif-ed text-2xl">Renew Membership</h3>
+          <button id="closeModalBtn" class="text-sec"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <p class="text-xs text-sec mb-4">${m.name} (${branchLabel(m.branch)})</p>
+        <form id="renewForm" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-sec mb-1">New Plan</label>
+            <select id="renewPlanSel" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm">
+              <option value="1m">1 Month — ₹800</option>
+              <option value="3m">3 Months — ₹2,100</option>
+              <option value="6m">6 Months — ₹3,800</option>
+              <option value="12m">12 Months — ₹6,900</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-sec mb-1">Paid Now (₹)</label>
+            <input id="renewPaidInput" type="number" min="0" value="800" class="w-full px-4 py-2.5 rounded-xl sub-surface text-sm font-mono-num" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-[#141413] text-[#e8c678] font-display font-bold text-sm">Confirm Renewal</button>
+        </form>
+      `);
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('renewPlanSel').addEventListener('change', e => { document.getElementById('renewPaidInput').value = PLANS[e.target.value].price; });
+      document.getElementById('renewForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const pk = document.getElementById('renewPlanSel').value; const p = PLANS[pk];
+        m.plan = pk; m.totalFee = p.price; m.paid = Math.min(p.price, Math.max(0, Number(document.getElementById('renewPaidInput').value) || 0));
+        m.paused = false; m.expiry = addDaysFromToday(p.days);
+        closeModal(); renderAll(); callApi({ action: 'renew_member', memberId: m.id, plan: m.plan, totalFee: m.totalFee, paid: m.paid, expiry: m.expiry });
+      });
+    }
+
+    function openDigitalCardModal(memberId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      const welcomeMsg = `🏋️ Welcome to *ATFC ${m.branch === 'garoth' ? 'Garoth' : 'Shamgarh'}*!\nDigital Member ID: *${m.id}*\nPlan: ${PLANS[m.plan]?.label || m.plan}\nValid Till: ${m.expiry}\nLet's hit your ${m.goal} goal! 💪`;
+      openModal(`
+        <div class="space-y-4">
+          <div class="club-metal-card rounded-[24px] p-6 text-[#f9f7f2]">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <div class="font-serif-ed italic text-lg text-[#e8c678]">Any Time Fitness Club</div>
+                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400">${branchLabel(m.branch)}</div>
+              </div>
+              <span class="font-mono-num px-3 py-1 rounded-full bg-white/10 border border-[#e8c678]/30 text-[10px] text-[#e8c678]">${m.id}</span>
+            </div>
+            <div class="flex items-center gap-3.5 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#e8c678] to-[#b5812c] text-[#141413] font-display font-extrabold text-base flex items-center justify-center shadow-lg">
+                ${getInitials(m.name)}
+              </div>
+              <div>
+                <div class="text-lg font-display font-bold tracking-tight">${m.name}</div>
+                <div class="text-xs text-stone-300">+91 ${m.phone} • ${m.goal}</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/10 text-xs">
+              <div><span class="text-stone-400 block text-[10px] uppercase tracking-wider">Plan</span><strong>${PLANS[m.plan]?.label || m.plan}</strong></div>
+              <div><span class="text-stone-400 block text-[10px] uppercase tracking-wider">Valid Till</span><strong class="font-mono-num">${m.expiry}</strong></div>
+              <div class="text-right"><span class="text-stone-400 block text-[10px] uppercase tracking-wider">Tier</span><strong class="text-[#e8c678] uppercase">Club Member</strong></div>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <a href="https://wa.me/91${m.phone}?text=${encodeURIComponent(welcomeMsg)}" target="_blank" rel="noopener" class="flex-1 py-2.5 rounded-full bg-[#141413] text-[#e8c678] font-bold text-xs text-center">Share Pass on WhatsApp</a>
+            <button id="closeCardBtn" class="px-5 py-2.5 rounded-full sub-surface text-xs font-semibold">Close</button>
+          </div>
+        </div>
+      `);
+      document.getElementById('closeCardBtn').addEventListener('click', closeModal);
+    }
+
+    function openManageMemberModal(memberId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      const due = Math.max(0, m.totalFee - m.paid);
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-serif-ed text-2xl">${m.name}</h3>
+            <p class="text-xs text-sec">${m.id} • ${branchLabel(m.branch)} • +91 ${m.phone}</p>
+          </div>
+          <button id="closeModalBtn" class="text-sec"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="space-y-2.5">
+          ${due > 0 ? `<button id="actCollect" class="w-full py-3 px-4 rounded-2xl bg-rose-600 text-white text-xs font-bold text-left flex items-center justify-between"><span>Collect Pending Udhaar (${formatINR(due)})</span><i data-lucide="wallet" class="w-4 h-4"></i></button>` : ''}
+          <button id="actRenew" class="w-full py-3 px-4 rounded-2xl sub-surface text-xs font-bold text-left flex items-center justify-between"><span>Renew Membership Plan</span><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
+          <button id="actPause" class="w-full py-3 px-4 rounded-2xl sub-surface text-xs font-bold text-left flex items-center justify-between"><span>${m.paused ? 'Resume Membership' : 'Pause / Extend Expiry (+7/10/15d)'}</span><i data-lucide="clock" class="w-4 h-4"></i></button>
+          <button id="actPass" class="w-full py-3 px-4 rounded-2xl bg-[#141413] text-[#e8c678] text-xs font-bold text-left flex items-center justify-between"><span>View &amp; Share Digital Club Pass</span><i data-lucide="credit-card" class="w-4 h-4"></i></button>
+          <button id="actWa" class="w-full py-3 px-4 rounded-2xl bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold text-left flex items-center justify-between"><span>Send WhatsApp Message</span><i data-lucide="message-circle" class="w-4 h-4"></i></button>
+        </div>
+      `);
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      const col = document.getElementById('actCollect');
+      if (col) col.addEventListener('click', () => openCollectDueModal(m.id));
+      document.getElementById('actRenew').addEventListener('click', () => openRenewModal(m.id));
+      document.getElementById('actPause').addEventListener('click', () => openPauseExtendModal(m.id));
+      document.getElementById('actPass').addEventListener('click', () => openDigitalCardModal(m.id));
+      document.getElementById('actWa').addEventListener('click', () => openQuickWaModal(m.id, due > 0 ? 'due' : 'expiry'));
+    }
+
+    function openQuickWaModal(memberId, type) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      const msg = buildWhatsAppMessage(m, type);
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serif-ed text-2xl">WhatsApp — ${m.name}</h3>
+          <button id="closeModalBtn" class="text-sec"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <textarea id="waEditableMsg" rows="5" class="w-full p-4 rounded-2xl sub-surface text-xs mb-4 leading-relaxed focus:outline-none">${msg}</textarea>
+        <div class="flex gap-2">
+          <button id="btnSendCustomWa" class="flex-1 py-2.5 rounded-full bg-[#141413] text-[#e8c678] font-bold text-xs">Open in WhatsApp</button>
+          <button id="btnCopyCustomWa" class="px-5 py-2.5 rounded-full sub-surface font-semibold text-xs">Copy</button>
+        </div>
+      `);
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('btnSendCustomWa').addEventListener('click', () => {
+        window.open(`https://wa.me/91${m.phone}?text=${encodeURIComponent(document.getElementById('waEditableMsg').value)}`, '_blank', 'noopener');
+        closeModal();
+      });
+      document.getElementById('btnCopyCustomWa').addEventListener('click', () => copyText(document.getElementById('waEditableMsg').value));
+    }
+
+    function exportCurrentCsv() {
+      const rows = [['ID', 'Name', 'Phone', 'Branch', 'Plan', 'TotalFee', 'Paid', 'PendingDue', 'Expiry', 'Status']];
+      filteredMembersByBranch().forEach(m => {
+        rows.push([m.id, m.name, m.phone, branchLabel(m.branch), PLANS[m.plan]?.label || m.plan, m.totalFee, m.paid, Math.max(0, m.totalFee - m.paid), m.expiry, getMemberStatus(m)]);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `ATFC_${state.branch}_members.csv`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast('CSV exported');
+    }
+
+    // ==================== WIRING ====================
+    document.getElementById('btnThemeToggle').addEventListener('click', () => {
+      state.theme = state.theme === 'onyx' ? 'daylight' : 'onyx';
+      renderAll();
+    });
+
+    document.getElementById('branchSwitcher').addEventListener('click', e => {
+      const btn = e.target.closest('.branch-btn'); if (!btn) return;
+      state.branch = btn.dataset.branch; renderAll();
+    });
+
+    ['desktopNav', 'tabletNav', 'mobileNav'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => {
+        const btn = e.target.closest('[data-tab]'); if (!btn) return;
+        state.activeTab = btn.dataset.tab; renderAll();
+      });
+    });
+
+    document.getElementById('kpiDueBtn').addEventListener('click', () => { state.activeTab = 'members'; state.statusFilter = 'due'; renderAll(); });
+    document.getElementById('kpiExpBtn').addEventListener('click', () => { state.activeTab = 'whatsapp'; renderAll(); });
+    document.getElementById('btnJumpToWa').addEventListener('click', () => { state.activeTab = 'whatsapp'; renderAll(); });
+    document.getElementById('btnOpenAddMember').addEventListener('click', openAddMemberModal);
+    document.getElementById('btnExportCsv').addEventListener('click', exportCurrentCsv);
+    document.getElementById('btnResetDemo').addEventListener('click', () => { showToast('Syncing with Neon DB...'); callApi({ action: 'get_state' }); });
+    document.getElementById('memberSearchInput').addEventListener('input', e => { state.search = e.target.value; renderMembersTab(); });
+    document.getElementById('memberStatusFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-pill'); if (!btn) return;
+      state.statusFilter = btn.dataset.status; renderMembersTab();
+    });
+
+    document.body.addEventListener('click', e => {
+      const payBtn = e.target.closest('.quick-pay-btn'); if (payBtn) return openCollectDueModal(payBtn.dataset.payId);
+      const renewBtn = e.target.closest('.quick-renew-btn'); if (renewBtn) return openRenewModal(renewBtn.dataset.renewId);
+      const pauseBtn = e.target.closest('.quick-pause-btn'); if (pauseBtn) return openPauseExtendModal(pauseBtn.dataset.pauseId);
+      const cardBtn = e.target.closest('.quick-card-btn'); if (cardBtn) return openDigitalCardModal(cardBtn.dataset.cardId);
+      const manageBtn = e.target.closest('.quick-manage-btn'); if (manageBtn) return openManageMemberModal(manageBtn.dataset.manageId);
+      const waBtn = e.target.closest('.quick-wa-btn'); if (waBtn) return openQuickWaModal(waBtn.dataset.waId, waBtn.dataset.waType);
+      const langBtn = e.target.closest('.lang-btn'); if (langBtn) { state.waLang = langBtn.dataset.lang; renderWhatsAppTab(); return; }
+      const copyBtn = e.target.closest('.wa-copy-btn'); if (copyBtn) { copyText(decodeURIComponent(copyBtn.dataset.copyMsg)); return; }
+      const sendLink = e.target.closest('.wa-send-link');
+      if (sendLink) { const k = sendLink.dataset.markSent; if (!state.waSentIds.includes(k)) { state.waSentIds.push(k); renderAll(); } return; }
+      const toggleSent = e.target.closest('.wa-toggle-btn');
+      if (toggleSent) {
+        const k = toggleSent.dataset.toggleSent;
+        state.waSentIds = state.waSentIds.includes(k) ? state.waSentIds.filter(x => x !== k) : [...state.waSentIds, k];
+        renderAll(); return;
+      }
+      const approveBtn = e.target.closest('.approve-walkin-btn');
+      if (approveBtn) {
+        const idx = state.pendingWalkins.findIndex(r => r.id === approveBtn.dataset.approveReq);
+        if (idx === -1) return;
+        const req = state.pendingWalkins.splice(idx, 1)[0];
+        const newM = {
+          id: (req.branch === 'garoth' ? 'ATFC-G' : 'ATFC-S') + Math.floor(300 + Math.random() * 699),
+          name: req.name, phone: req.phone, branch: req.branch, plan: req.plan,
+          totalFee: req.totalFee, paid: req.paidNow, payMode: 'UPI',
+          expiry: addDaysFromToday(PLANS[req.plan].days), dueDate: req.paidNow < req.totalFee ? addDaysFromToday(5) : '', goal: req.goal, paused: false
+        };
+        state.members.unshift(newM); renderAll(); openDigitalCardModal(newM.id); callApi({ action: 'approve_walkin', walkinId: req.id, member: newM }); return;
+      }
+      const rejectBtn = e.target.closest('.reject-walkin-btn');
+      if (rejectBtn) { const rid = rejectBtn.dataset.rejectReq; state.pendingWalkins = state.pendingWalkins.filter(r => r.id !== rid); renderAll(); callApi({ action: 'dismiss_walkin', walkinId: rid }); return; }
+    });
+
+    document.getElementById('btnResetWaSent').addEventListener('click', () => { state.waSentIds = []; renderAll(); showToast('Queue reset'); });
+    document.getElementById('qrBranchSelect').addEventListener('change', e => { document.getElementById('qrFormBranch').value = e.target.value; renderQrTab(); });
+    document.getElementById('qrPlan').addEventListener('change', e => { document.getElementById('qrPaidNow').value = PLANS[e.target.value].price; });
+
+    document.getElementById('qrWalkinForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const pk = document.getElementById('qrPlan').value; const total = PLANS[pk].price;
+      const paidNow = Math.min(total, Math.max(0, Number(document.getElementById('qrPaidNow').value) || 0));
+      const newReq = {
+        id: 'REQ-' + Math.floor(10 + Math.random() * 89),
+        name: document.getElementById('qrName').value.trim(),
+        phone: document.getElementById('qrPhone').value.replace(/\D/g, '').slice(-10),
+        branch: document.getElementById('qrFormBranch').value, plan: pk, totalFee: total, paidNow,
+        goal: document.getElementById('qrGoal').value, time: 'Just now'
+      };
+      state.pendingWalkins.unshift(newReq);
+      e.target.reset(); document.getElementById('qrPaidNow').value = 500;
+      renderAll(); callApi({ action: 'add_walkin', walkin: newReq });
+    });
+
+    document.getElementById('btnSimulateFail').addEventListener('click', () => {
+      const sampleM = state.members[Math.floor(Math.random() * state.members.length)];
+      state.failedJobs.unshift({
+        id: 'JOB-' + Math.floor(900 + Math.random() * 99),
+        workflow: 'WhatsApp Renewal Node', member: `${sampleM.name} (${branchLabel(sampleM.branch)})`,
+        error: 'Network 503 Timeout — Saved to DLQ', retries: 1, status: 'pending', time: 'Now'
+      });
+      renderAll(); showToast('Node crash caught & queued in DLQ', 'warn');
+    });
+
+    document.getElementById('btnRunHealer').addEventListener('click', () => {
+      const pending = state.failedJobs.filter(j => j.status === 'pending');
+      if (pending.length === 0) return showToast('All workflows healthy');
+      pending.forEach(j => { j.retries += 1; j.status = 'healed'; j.error = 'Recovered automatically on retry'; });
+      renderAll(); showToast(`Auto-Healer recovered ${pending.length} job(s)`);
+    });
+
+    document.getElementById('btnCopyTelegram').addEventListener('click', () => copyText(document.getElementById('telegramPreviewBox').textContent));
+    document.getElementById('modalBackdrop').addEventListener('click', e => { if (e.target.id === 'modalBackdrop') closeModal(); });
+
+    renderAll();
+    callApi({ action: 'get_state' }, true);
+  </script>
+</body>
+</html>
